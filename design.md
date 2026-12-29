@@ -18,11 +18,15 @@
 - 智能填充：入 Generic Name 自動填預設用法／注意事項。
 - 批量列印：一次過多位病人。
 
-## 4. Key decisions
+## 4. Supabase 現況（2026-12-29 核對 `supabase/schema.sql`）
+- 表：`public.drugs`、`public.warning_templates`（建表 + seed）。
+- 兩張表都 `ENABLE ROW LEVEL SECURITY`，但 policy 係 **anon allow-all**（`Allow anon read/insert/update/delete`，`USING (true)`／`WITH CHECK (true)`）→ 任何 client（包括公開網頁）用 anon key 可以改藥庫。⚠️ 已記錄風險，未改（收緊要同時決定改用 Auth 或 Edge Function 寫入，唔可以單改 RLS）。
+- 部署：Vercel project `med-label-printer`（`.vercel/project.json` `prj_PLeRKoW55U36d399qtDQM7Nb2x90`），live https://medlabels.oyx.app（HTTP 200）。
+
+## 5. Key decisions
 - 藥房資料唔上 DB，只存 localStorage（私隱）。
 - 藥物資料庫用 Supabase（`supabase/schema.sql` 建表）。
 - 2026-12-28：加 design.md + design-gate。
 
-## 5. Open questions / TODO
-- Supabase RLS 政策現況（未記錄）。
-- 部署方式未記錄（Vercel？）。
+## 6. Open questions / TODO
+- 冇未記錄項；淨低 RLS anon allow-all 風險（見 §4）待決定方案。
